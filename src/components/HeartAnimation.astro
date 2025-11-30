@@ -1,0 +1,90 @@
+<section id="heart-container" class="sh-heart__sprite">
+  <canvas></canvas>
+</section>
+
+<style>
+  .sh-heart__sprite {
+    position: relative;
+    overflow: hidden;
+    height: 300vh;
+    background-image: url('https://imgur.com/3xJp4r7.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: bottom;
+  }
+
+  canvas {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger); 
+
+  const canvas = document.querySelector("canvas") as HTMLCanvasElement;
+  const context = canvas.getContext("2d") as CanvasRenderingContext2D;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const frameCount = 240;
+  const currentFrame = (idx: number) => {
+    return `https://kozarkar.github.io/heart-anim-comp/image_${String(idx).padStart(4, '0')}.png`;
+  }
+  const images: HTMLImageElement[] = [];
+  const sequence = {
+    frame: 0
+  };
+  Array.from({ length: frameCount }).forEach((_: any, idx: number) => {
+    const img = new Image();
+    img.src = currentFrame(idx);
+    images.push(img);
+  });
+
+  gsap.to(sequence, {
+    frame: frameCount - 1,
+    snap: "frame",
+    ease: "none",
+    scrollTrigger: {
+      trigger:'#heart-container',
+      scrub: 0.5,
+      start: 'top-=200 top',
+      end: 'bottom bottom',
+      markers: true,
+    },
+    onUpdate: render,
+  });
+
+  images[0].onload = render;
+  function render() {
+    scaleImage(images[sequence.frame], context);
+  }
+
+  function scaleImage(img: HTMLImageElement, ctx: CanvasRenderingContext2D) {
+    const canvas = ctx.canvas;
+    const hRatio = canvas.width / img.width;
+    const vRatio = canvas.height / img.height;
+    const ratio = Math.max(hRatio, vRatio);
+    const centerShift_x = (canvas.width - img.width * ratio) / 2;
+    const centerShift_y = (canvas.height - img.height * ratio) / 2;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(
+      images[sequence.frame],
+      0,
+      0,
+      img.width,
+      img.height,
+      centerShift_x,
+      centerShift_y,
+      img.width * ratio,
+      img.height * ratio
+    );
+  }
+
+</script>

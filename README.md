@@ -1,46 +1,85 @@
-# Astro Starter Kit: Basics
+# 🌀 GSAP Scroll Sequence
 
-```sh
-npm create astro@latest -- --template basics
+Animaciones avanzadas controladas por scroll usando **GSAP** + **Astro**.
+
+## 🚀 Descripción
+
+GSAP Scroll Sequence es un proyecto construido con Astro que implementa animaciones fluidas y responsivas controladas por el desplazamiento del usuario. Utiliza GSAP y el plugin ScrollTrigger para sincronizar el scroll con secuencias visuales. El repositorio incluye dos enfoques principales:
+
+- 🎞️ Animación basada en video (estilo AirPods 3 de Apple)
+- 🖼️ Animación basada en sprites / secuencias de frames
+
+Ideal para hero sections, storytelling visual y sitios con alto impacto gráfico.
+
+## ✨ Características principales
+
+- 🎧 Animación con video sincronizada al scroll.
+- ❤️ Animación tipo sprite/frame sequence (animación de corazón).
+- ⚡ Ligero y optimizado con Astro.
+- 🧩 Control total del timeline mediante GSAP + ScrollTrigger.
+- 📱 Diseño responsive.
+- 🔍 Código modular y fácil de extender.
+
+## 🛠️ Tech Stack
+
+- Astro
+- GSAP (ScrollTrigger)
+- HTML5 Video
+- Sprite Frames / Image Sequences
+
+## 📦 Instalación y uso
+
+```bash
+# Clonar el proyecto
+git clone https://github.com/tu-repo/gsap-scroll-sequence.git
+
+# Entrar al proyecto
+cd gsap-scroll-sequence
+
+# Instalar dependencias
+npm install
+
+# Ejecutar en desarrollo
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+> Variables de entorno: por ahora no se requieren. Si añades alguna, agrega instrucciones aquí.
 
-## 🚀 Project Structure
+## 📸 Demo
 
-Inside of your Astro project, you'll see the following folders and files:
+Agrega aquí el enlace al demo o una captura cuando esté disponible.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## 🗺️ Roadmap (ideas)
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- Añadir documentación visual y ejemplos.
+- Agregar soporte para más secuencias/formatos.
+- Integrar un preloader avanzado para assets grandes.
+- Añadir opción de smooth scrolling configurable.
 
-## 🧞 Commands
+## 🤝 Contribuciones
 
-All commands are run from the root of the project, from a terminal:
+Las contribuciones son bienvenidas. Para colaborar:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Haz un fork del repositorio
+2. Crea una rama: `feat/nueva-funcion`
+3. Envía un pull request describiendo los cambios
 
-## 👀 Want to learn more?
+## 📝 Licencia
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Este proyecto está bajo la licencia **MIT**.
+
+## 👨‍💻 Autor
+
+Prophet Code — Software Development & Creative Coding
+
+---
+
+Si quieres, puedo:
+
+- ✅ Añadir badges (Astro, GSAP, MIT, etc.)
+- ✅ Generar una Tabla de Contenidos automática
+- ✅ Añadir sección de screenshots con ejemplos
+- ✅ Incluir instrucciones de deploy (Vercel, Netlify, Cloudflare)
+- ✅ Traducir a inglés y mantener ambas versiones
+
+Indícame qué prefieres y lo implemento.
